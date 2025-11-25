@@ -1,0 +1,28 @@
+{
+  "name": "ZetaChain Environment",
+  // 使用官方 Node.js 22 镜像，满足 prerequisites
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  
+  // 安装系统级依赖 (jq)
+  "features": {
+    "ghcr.io/devcontainers-contrib/features/apt-packages:1": {
+      "packages": "jq"
+    }
+  },
+
+  // 创建容器后运行的脚本 (安装 Foundry 和 ZetaChain CLI)
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+
+  // 这里的设置可选，推荐安装 Solidity 插件
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "JuanBlanco.solidity",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+
+  // 确保使用普通用户 'node' 运行，而不是 root
+  "remoteUser": "node"
+}
